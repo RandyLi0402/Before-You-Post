@@ -99,8 +99,6 @@ Those development commands require internet access to package and model sources.
 
 The complete `dist/` directory can be served by a static HTTPS host; no inference server or API credentials are required. Keep its model, vendor, licence and notice files together.
 
-See the [two-minute interview demo](docs/DEMO.md), [application description and CV wording](docs/APPLICATION.md), [verification record](docs/VERIFICATION.md), and [third-party notices](THIRD_PARTY.md).
-
 ## License
 
 Project-authored code and demo assets are offered under the [MIT license](LICENSE). Bundled third-party libraries and model files retain their own licences and notices; the project licence does not replace them.
