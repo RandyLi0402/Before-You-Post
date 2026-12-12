@@ -20,5 +20,8 @@ try{
     console.log(`${name}: ${regions.length} text regions, ${review.clues.length} review clues, ${review.connections.length} connections.`);
     console.log(data.text);
   }
-  if(process.argv.includes('--save'))await writeFile(resolve(root,'docs/actual-ocr-runs.json'),JSON.stringify({engine:'Tesseract.js 7.0.0, English LSTM',faceDetectionEvaluatedHere:false,scope:'Two synthetic development examples; not an accuracy benchmark.',reports},null,2)+'\n');
+  if(process.argv.includes('--save')){
+    const report=reports.find(item=>item.sample==='workday');
+    await writeFile(resolve(root,'tests/fixtures/workday-ocr.json'),JSON.stringify({sample:'workday',mode:report.mode,engine:'Tesseract.js 7.0.0, English LSTM',scope:'Normalized OCR output from a fictional sample for regression testing, not an accuracy benchmark.',regions:report.regions},null,2)+'\n');
+  }
 }finally{await worker.terminate();}

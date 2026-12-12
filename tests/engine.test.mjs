@@ -150,8 +150,7 @@ test("unlabelled name-shaped text on a boarding pass is explicitly contextual", 
 });
 
 test("recorded actual OCR regions produce source-backed badge and meeting chains", () => {
-  const fixture = JSON.parse(readFileSync(new URL("../docs/actual-ocr-runs.json", import.meta.url), "utf8"));
-  const report = fixture.reports.find((entry) => entry.sample === "workday");
+  const report = JSON.parse(readFileSync(new URL("./fixtures/workday-ocr.json", import.meta.url), "utf8"));
   assert.equal(report.mode, "actual_local_OCR_model_run");
   const review = reviewRegions(report.regions);
   const seen = categories(review);

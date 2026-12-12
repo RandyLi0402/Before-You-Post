@@ -140,7 +140,7 @@ test('static server refuses upload methods and does not expose project metadata'
     const res = await http('/', method, 'fictional-test-only');
     assert.equal(res.status, 405, method);
   }
-  for (const path of ['/.env', '/package.json', '/docs/actual-ocr-runs.json', '/tests/files.test.mjs', '/%2e%2e%5cpackage.json', '/%00']) {
+  for (const path of ['/.env', '/package.json', '/tests/fixtures/workday-ocr.json', '/tests/files.test.mjs', '/%2e%2e%5cpackage.json', '/%00']) {
     const res = await http(path);
     assert.equal(res.status, 404, path);
     assert.equal(res.body.toString(), 'Not found', path);
