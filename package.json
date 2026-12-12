@@ -1,0 +1,21 @@
+{
+  "name": "beforeyoupost",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-local photo privacy review with real OCR, face detection and editable redaction.",
+  "license": "MIT",
+  "engines": {"node": ">=22.8"},
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "verify": "node scripts/check.mjs",
+    "install:ci": "npm install --ignore-scripts --offline=false"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "tesseract.js": "7.0.0"
+  }
+}

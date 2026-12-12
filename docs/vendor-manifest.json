@@ -1,0 +1,95 @@
+{
+  "libraries": {
+    "tesseract.js": "7.0.0",
+    "@mediapipe/tasks-vision": "1.4.0",
+    "@tesseract.js-data/eng": "1.0.0"
+  },
+  "faceModelSource": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+  "files": [
+    {
+      "file": "vendor/mediapipe/LICENSE",
+      "bytes": 12331,
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+    },
+    {
+      "file": "vendor/mediapipe/NOTICE",
+      "bytes": 1385900,
+      "sha256": "cf26ceb88981e82bc120ab362d25dffae7b68662b506ca8629c4635c607bade3"
+    },
+    {
+      "file": "vendor/mediapipe/vision_bundle.mjs",
+      "bytes": 156393,
+      "sha256": "17897aaa970254b67480e15e574a07eefff881b837e64e686e0b09ccd1db80e6"
+    },
+    {
+      "file": "vendor/mediapipe/wasm/vision_wasm_internal.js",
+      "bytes": 336883,
+      "sha256": "6923fb81cd329cc178bf6431810b075a5318ed82d4727ed0c14b99b4657159bb"
+    },
+    {
+      "file": "vendor/mediapipe/wasm/vision_wasm_internal.wasm",
+      "bytes": 14754812,
+      "sha256": "f576c8eb51efd419e700b13c5802cfb9df1d150e1ada442a73eb1194bb2683e3"
+    },
+    {
+      "file": "vendor/mediapipe/wasm/vision_wasm_module_internal.js",
+      "bytes": 336913,
+      "sha256": "046d9379701c7dfe637daa64abfa9a7202b5600ce1ea59a8fed86a57bb7a35e7"
+    },
+    {
+      "file": "vendor/mediapipe/wasm/vision_wasm_module_internal.wasm",
+      "bytes": 14754828,
+      "sha256": "14066d89e6339d0a5957754adb33f95e2e8b68a1276183d77dc7125e360cf48f"
+    },
+    {
+      "file": "vendor/tesseract/LICENSE.md",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "file": "vendor/tesseract/tesseract.esm.min.js",
+      "bytes": 63220,
+      "sha256": "64871d76c75609fd5413b88a8171e2ef40deedd77d5875ba23df104b2d05eb29"
+    },
+    {
+      "file": "vendor/tesseract/worker.LICENSE.txt",
+      "bytes": 466,
+      "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+    },
+    {
+      "file": "vendor/tesseract/worker.min.js",
+      "bytes": 111307,
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+    },
+    {
+      "file": "vendor/tesseract-core/LICENSE",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "file": "vendor/tesseract-core/tesseract-core-lstm.wasm.js",
+      "bytes": 3896484,
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
+    },
+    {
+      "file": "vendor/tesseract-core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "bytes": 3905767,
+      "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3"
+    },
+    {
+      "file": "vendor/tesseract-core/tesseract-core-simd-lstm.wasm.js",
+      "bytes": 3899472,
+      "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"
+    },
+    {
+      "file": "models/blaze_face_short_range.tflite",
+      "bytes": 229746,
+      "sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f"
+    },
+    {
+      "file": "models/eng.traineddata.gz",
+      "bytes": 2952873,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+    }
+  ]
+}

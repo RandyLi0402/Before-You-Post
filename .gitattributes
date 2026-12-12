@@ -1,0 +1,4 @@
+# Keep byte-hashed upstream distributions unchanged on every operating system.
+dist/vendor/** -text -whitespace
+dist/models/** -text
+dist/assets/** -text

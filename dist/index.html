@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Spot the small details in a photo before you share it. On-device AI, editable covers and a clean PNG export.">
+  <title>BeforeYouPost — Share the moment. Keep the details.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%233f5fff'/%3E%3Cpath d='M10 17v-5h5m10 0h5v5m0 8v5h-5m-10 0h-5v-5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20' r='4' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#clue-board">Skip to detected details</a>
+  <header class="site-header"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><i></i></span><span>BeforeYouPost<span class="brand-dot">.</span></span></a><p>Share the moment. <span>Keep the details.</span></p><div class="local-label"><span class="local-dot"></span> On-device AI<button id="privacy-info" type="button" class="info-button" aria-label="How your photo is processed">i</button></div></header>
+
+  <main class="app-shell">
+    <section class="workspace-heading"><div><p class="eyebrow">A SECOND LOOK BEFORE YOU SHARE</p><h1>The photo is yours.<br class="mobile-break"> So are the details.</h1></div><div class="sample-picker"><span>Try a fictional photo</span><div><button id="sample-workday" type="button" class="sample-button active">Workday</button><button id="sample-weekend" type="button" class="sample-button">Weekend</button></div></div></section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <div class="workspace-grid">
+      <section class="photo-panel" aria-labelledby="photo-heading">
+        <div class="photo-toolbar"><div class="photo-name"><span class="image-icon" aria-hidden="true"></span><div><h2 id="photo-heading">Your photo</h2><span id="photo-meta">JPG, PNG or WEBP · up to 12 MB</span></div></div><button id="open-photo" type="button" class="button button-outline">Open a photo</button><input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden></div>
+        <div id="drop-zone" class="photo-viewport" tabindex="0" aria-label="Photo preview. Drop a JPG, PNG or WEBP here, or use Open a photo.">
+          <div id="photo-frame" class="photo-frame" hidden><canvas id="photo-canvas" aria-label="Editable photo preview"></canvas><div id="region-overlay" class="region-overlay"></div><div id="draw-surface" class="draw-surface" hidden aria-label="Draw an opaque cover on the photo"><div id="draw-preview" class="draw-preview" hidden></div></div></div>
+          <div id="photo-empty" class="photo-empty"><span class="empty-frame" aria-hidden="true"></span><h3>A little context can say a lot.</h3><p>Drop a photo here or open one from your device.</p><span>Nothing is uploaded.</span></div>
+          <div id="drop-highlight" class="drop-highlight" hidden><strong>Drop it here.</strong><span>Your photo stays in this browser.</span></div>
+          <div id="drawing-hint" class="drawing-hint" hidden>Drag over a detail to cover it. Press Escape to finish.</div>
+        </div>
+        <div class="preview-controls"><div class="view-switch" role="group" aria-label="Preview mode"><button id="view-original" type="button" class="active" aria-pressed="true">Original</button><button id="view-protected" type="button" aria-pressed="false">Protected<span id="cover-count-badge" hidden>0</span></button></div><div class="edit-tools"><button id="draw-mask" type="button" class="tool-button" aria-pressed="false" disabled><span class="draw-icon" aria-hidden="true"></span>Draw a cover</button><button id="undo-mask" type="button" class="tool-button" disabled>Undo cover</button><button id="reset-photo" type="button" class="tool-button muted" disabled>Reset</button></div></div>
+        <div class="photo-bottom"><p id="preview-caption">Original photo · nothing covered yet</p><button id="add-keyboard-cover" type="button" class="text-button" disabled>Add a cover with keyboard</button></div>
+      </section>
+
+      <aside id="clue-board" class="clue-board" aria-labelledby="clue-heading">
+        <div class="board-heading"><div><p class="eyebrow">THE SMALL THINGS</p><h2 id="clue-heading">What’s in the frame?</h2></div><span class="board-symbol" aria-hidden="true">✳</span></div>
+        <p class="board-intro">A name badge. A face. A tiny line on a receipt. Choose what you want to keep private.</p>
+        <button id="scan-photo" class="button button-blue scan-button" type="button" disabled><span class="scan-symbol" aria-hidden="true"></span><span id="scan-button-label">Reveal the details</span></button>
+        <div id="scan-progress" class="scan-progress" aria-live="polite" hidden><div><span class="spinner" aria-hidden="true"></span><p id="scan-progress-label">Taking a closer look…</p><button id="stop-scan" class="text-button" type="button">Stop</button></div><p>The first scan may take a little longer while the AI models load.</p></div>
+        <div id="engine-status" class="engine-status" hidden></div>
+        <div id="clue-stats" class="clue-stats" hidden><span><strong id="flagged-count">0</strong> flagged</span><span><strong id="covered-count">0</strong> covered</span><button id="cover-all" type="button" class="text-button">Cover all suggestions</button></div>
+        <div id="clue-list" class="clue-list"><div class="scan-empty"><div class="scan-empty-mark" aria-hidden="true"><i></i><i></i><i></i></div><p>The details appear here<br>after a real AI scan.</p><span>No prewritten detections.</span></div></div>
+        <section id="manual-section" class="manual-section" aria-labelledby="manual-heading" hidden><div class="small-section-heading"><h3 id="manual-heading">Your covers</h3><span id="manual-count">0</span></div><div id="manual-list"></div><p>Selected cover: arrow keys move it. Shift moves faster. Delete removes it.</p></section>
+        <section id="connections-section" class="connections-section" aria-labelledby="connections-heading" hidden><div class="small-section-heading"><h3 id="connections-heading">The clues connect</h3><span class="connection-label">POSSIBLE DISCLOSURES</span></div><p class="connections-intro">Sometimes it’s the combination that gives something away.</p><div id="connection-list"></div></section>
+      </aside>
+    </div>
+
+    <section class="share-bar" aria-label="Review and download"><div class="share-copy"><span class="cover-icon" aria-hidden="true"></span><div><h2>Keep the photo. Cover the extras.</h2><p id="share-description">Your selections become solid, opaque covers in a new PNG.</p></div></div><div class="share-actions"><button id="rescan-photo" type="button" class="button button-outline" disabled>Re-scan protected photo</button><button id="download-photo" type="button" class="button button-dark" disabled><span>Download protected PNG</span><span class="download-icon" aria-hidden="true"></span></button></div></section>
+    <div class="workspace-footnotes"><p>AI can miss or misread details. Review the whole image before sharing. Covering detected clues is not a guarantee of privacy.</p><button id="download-summary" class="text-button" type="button" disabled>Save a text summary</button></div>
+    <footer class="page-footer"><span>Photos stay in your browser. Only AI model files are downloaded.</span><span id="sample-label">Fictional sample · no real personal details</span></footer>
+  </main>
+
+  <dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-heading"><h2 id="privacy-title">Your photo stays here.</h2><button id="close-privacy" type="button" class="icon-button" aria-label="Close privacy information">×</button></div><p>Text recognition and face detection run in your browser. No API key is needed, and your photo is not sent to an AI service.</p><p>The app downloads the code and model files used for scanning. A scan can be incomplete if a model fails to load; those failures are shown in the workspace.</p><p>Covers are drawn as solid pixels into a new PNG. The app does not copy the source file’s original metadata into that export. It does not verify that every private detail has been found.</p></dialog>
+  <noscript><p class="notice error">This photo workspace needs JavaScript. Your browser runs the AI and creates the edited image.</p></noscript>
+</body>
+</html>
